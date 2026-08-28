@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لبسبوستي، من قلبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#170710;
+    --bg-deep2:#2e0e1c;
+    --gold:#d3a75c;
+    --gold-light:#f4ddab;
+    --gold-deep:#8a6a2e;
+    --rose:#c85a7c;
+    --rose-deep:#7e2440;
+    --cream:#f6e9da;
+    --paper:#fbf0df;
+    --ink:#3a1220;
+    --shadow: 0 24px 60px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; min-height:100vh; overflow-x:hidden; position:relative;
+    color:var(--cream); font-family:'Tajawal', sans-serif;
+    background:
+      radial-gradient(ellipse at 18% 0%, rgba(200,90,124,.2), transparent 55%),
+      radial-gradient(ellipse at 88% 12%, rgba(211,167,92,.14), transparent 50%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep2) 55%, var(--bg-deep) 100%);
+    background-attachment:fixed;
+  }
+
+  #stars{position:fixed; inset:0; z-index:1; pointer-events:none;}
+  .glow-orb{position:fixed; border-radius:50%; filter:blur(48px); opacity:.22; pointer-events:none; z-index:1;}
+
+  /* petals */
+  #petals{position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden;}
+  .petal{position:absolute; top:-40px; font-size:18px; opacity:.5; animation: fall linear infinite; color:var(--rose); filter:drop-shadow(0 0 6px rgba(200,90,124,.4));}
+  @keyframes fall{0%{transform:translateY(-5vh) translateX(0) rotate(0deg); opacity:0;} 10%{opacity:.55;} 100%{transform:translateY(105vh) translateX(var(--drift,20px)) rotate(360deg); opacity:0;}}
+
+  /* envelope intro */
+  #envelope-screen{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at center, #3a1220 0%, #17070d 80%); transition: opacity 1s ease, visibility 1s ease;}
+  #envelope-screen.hidden{opacity:0; visibility:hidden; pointer-events:none;}
+  .env-wrap{text-align:center;}
+  .envelope{width:220px; height:150px; margin:0 auto 28px; position:relative; cursor:pointer; filter:drop-shadow(0 15px 30px rgba(0,0,0,.6));}
+  .env-body{position:absolute; inset:0; background:linear-gradient(160deg, #e9d3ac, #d9b988); border-radius:6px;}
+  .env-flap{position:absolute; top:0; left:0; right:0; height:78px; background:linear-gradient(160deg, #e2c898, #c9a874); clip-path:polygon(0 0, 100% 0, 50% 85%); transform-origin:top; transition: transform .8s cubic-bezier(.6,-0.28,.74,.05); border-radius:6px 6px 0 0;}
+  .envelope.open .env-flap{transform: rotateX(180deg);}
+  .seal{position:absolute; top:66px; left:50%; transform:translateX(-50%); width:46px; height:46px; border-radius:50%; background:radial-gradient(circle at 35% 30%, var(--rose), var(--rose-deep)); display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--gold-light); box-shadow:0 6px 14px rgba(0,0,0,.5); transition:opacity .3s ease, transform .3s ease; z-index:2;}
+  .envelope.open .seal{opacity:0; transform:translateX(-50%) scale(.4);}
+  .env-title{font-family:'Aref Ruqaa', serif; font-size:26px; color:var(--gold-light); margin-bottom:6px; letter-spacing:1px;}
+  .env-sub{color:var(--cream); opacity:.75; font-size:14px; margin-bottom:22px;}
+  .env-hint{display:inline-block; padding:10px 26px; border:1px solid var(--gold); border-radius:30px; color:var(--gold-light); font-size:13px; letter-spacing:.5px; animation: pulse 2.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.6;} 50%{opacity:1;}}
+
+  /* hero */
+  .hero{min-height:80vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:40px 20px; position:relative; z-index:2;}
+  .hero .eyebrow{font-size:13px; letter-spacing:3px; color:var(--rose); opacity:.9; margin-bottom:14px;}
+  .hero h1{font-family:'Aref Ruqaa', serif; font-weight:700; font-size:clamp(38px, 9vw, 74px); color:var(--gold-light); margin:0 0 16px; text-shadow:0 4px 34px rgba(211,167,92,.32); line-height:1.3;}
+  .hero h1 span{color:var(--rose);}
+  .hero p{max-width:480px; color:var(--cream); opacity:.85; line-height:2; font-size:15px;}
+  .divider{display:flex; justify-content:center; margin:32px auto 10px;}
+  .divider svg{width:160px; height:28px;}
+
+  /* poem - تم إضافة 3 أبيات */
+  .poem-wrap{max-width:640px; margin:0 auto; padding:10px 20px 20px; position:relative; z-index:2;}
+  .stanza{background:linear-gradient(180deg, var(--paper), #f3e4cd); color:var(--ink); border-radius:6px 22px 6px 22px; padding:32px 28px 28px; margin:0 0 46px; box-shadow: var(--shadow); position:relative; opacity:0; transform:translateY(40px) scale(0.95); transition:opacity .9s ease, transform .9s ease; border:1px solid rgba(211,167,92,.45);}
+  .stanza::before{content:''; position:absolute; top:12px; right:14px; width:22px; height:22px; border:1.5px solid var(--gold-deep); border-radius:50%; opacity:.35;}
+  .stanza::after{content:''; position:absolute; bottom:12px; left:14px; width:22px; height:22px; border:1.5px solid var(--rose-deep); border-radius:50%; opacity:.3;}
+  .stanza.visible{opacity:1; transform:translateY(0) scale(1);}
+  .stanza p{font-family:'Aref Ruqaa', serif; font-size:clamp(19px,3.6vw,23px); line-height:2.2; margin:0; text-align:center; white-space:pre-line;}
+  .stanza .mark{font-size:12px; letter-spacing:2px; color:var(--rose-deep); opacity:.65; display:block; margin-bottom:16px; text-align:center; font-family:'Tajawal',sans-serif;}
+
+  /* flirt deck */
+  .flirt{max-width:520px; margin:20px auto 80px; padding:0 20px; position:relative; z-index:2; text-align:center;}
+  .flirt h2{font-family:'Aref Ruqaa', serif; font-size:clamp(28px,5.4vw,40px); color:var(--gold-light); margin-bottom:8px;}
+  .flirt .sub{opacity:.75; font-size:14px; margin-bottom:34px;}
+  .deck{position:relative; height:210px; margin-bottom:26px;}
+  .flirt-card{position:absolute; inset:0; margin:auto; width:100%; max-width:420px; height:190px; background:linear-gradient(160deg, var(--paper), #f3e4cd); color:var(--ink); border-radius:20px; box-shadow: var(--shadow); border:1px solid var(--gold); display:flex; align-items:center; justify-content:center; padding:26px; font-family:'Aref Ruqaa', serif; font-size:clamp(18px,4.4vw,22px); line-height:1.9; transition: transform .5s cubic-bezier(.2,.8,.3,1), opacity .5s ease;}
+  .flirt-card::before{content:'♥'; position:absolute; top:-14px; right:-8px; font-size:22px; color:var(--rose); filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));}
+  .deck-btn{background:linear-gradient(160deg, var(--rose), var(--rose-deep)); color:var(--gold-light); border:none; padding:14px 34px; border-radius:40px; font-family:'Tajawal', sans-serif; font-size:14px; cursor:pointer; letter-spacing:.5px; box-shadow:0 10px 26px rgba(126,36,64,.45); transition: transform .25s ease;}
+  .deck-btn:hover{transform:translateY(-3px) scale(1.03);}
+  .deck-counter{margin-top:14px; font-size:12px; opacity:.55; letter-spacing:1px;}
+
+  /* ====== GALLERY 3D INTERACTIVE ====== */
+  .gallery{
+    max-width:1200px; 
+    margin:0 auto; 
+    padding:20px 18px 40px; 
+    position:relative; 
+    z-index:2; 
+    text-align:center;
+    perspective: 1000px;
+  }
+  .gallery h2{font-family:'Aref Ruqaa', serif; font-size:clamp(32px,5.6vw,50px); color:var(--gold-light); margin-bottom:8px;}
+  .gallery .sub{opacity:.75; font-size:14px; margin-bottom:8px;}
+  .gallery .hint{color:var(--gold); opacity:.55; font-size:12px; margin-bottom:40px;}
+  .subhead{display:flex; align-items:center; gap:14px; max-width:600px; margin:56px auto 30px;}
+  .subhead::before,.subhead::after{content:''; flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent);}
+  .subhead span{font-family:'Aref Ruqaa', serif; font-size:22px; color:var(--gold-light); white-space:nowrap;}
+
+  /* 3D Grid مع تأثيرات دوران */
+  .g-grid-3d {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    transform-style: preserve-3d;
+  }
+  
+  .g-card-3d {
+    display: none;
+    background:linear-gradient(180deg, var(--paper), #f0e0c4);
+    padding:12px 12px 20px;
+    border-radius:16px;
+    border:2px solid rgba(211,167,92,.4);
+    box-shadow:0 20px 40px rgba(0,0,0,.5);
+    position:relative;
+    cursor:pointer;
+    transition: all .6s cubic-bezier(.2,.8,.3,1);
+    transform: rotateY(0deg) rotateX(0deg) scale(1);
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+  }
+  
+  /* تأثير 3D عند التمرير */
+  .g-card-3d:hover {
+    transform: rotateY(8deg) rotateX(4deg) scale(1.05) translateZ(20px);
+    box-shadow:0 30px 60px rgba(211,167,92,.4), 0 0 40px rgba(200,90,124,.2);
+    border-color: var(--gold);
+    z-index: 10;
+  }
+  
+  /* تأثير دوران عشوائي لبعض البطاقات */
+  .g-card-3d:nth-child(3n+1):hover { transform: rotateY(-6deg) rotateX(5deg) scale(1.04) translateZ(15px); }
+  .g-card-3d:nth-child(5n+2):hover { transform: rotateY(10deg) rotateX(-3deg) scale(1.06) translateZ(25px); }
+  .g-card-3d:nth-child(7n+3):hover { transform: rotateY(-8deg) rotateX(6deg) scale(1.03) translateZ(18px); }
+  
+  .g-card-3d .frame { 
+    position:relative; 
+    overflow:hidden; 
+    border-radius:10px;
+    background:#0a0307;
+    aspect-ratio: 3/4;
+    transform: translateZ(10px);
+  }
+  
+  .g-card-3d img, .g-card-3d video { 
+    width:100%; 
+    height:100%;
+    display:block;
+    object-fit:cover;
+    transition: transform .8s ease;
+  }
+  
+  .g-card-3d:hover img, .g-card-3d:hover video {
+    transform: scale(1.08);
+  }
+  
+  .g-card-3d .num { 
+    position:absolute; 
+    top:12px; 
+    right:12px; 
+    background:var(--rose-deep); 
+    color:var(--gold-light); 
+    font-family:'Aref Ruqaa',serif; 
+    font-size:11px; 
+    width:32px; 
+    height:32px; 
+    border-radius:50%; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    box-shadow:0 4px 15px rgba(0,0,0,.6); 
+    z-index:3;
+    border:2px solid var(--gold-light);
+    transform: translateZ(15px);
+  }
+  
+  .g-card-3d .play-icon { 
+    position:absolute; 
+    inset:0; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    font-size:54px; 
+    color:var(--gold-light); 
+    background:rgba(58,18,32,.3); 
+    pointer-events:none; 
+    transition:all .4s ease; 
+    opacity:0.6;
+    text-shadow: 0 0 30px rgba(0,0,0,.9);
+    backdrop-filter: blur(2px);
+    transform: translateZ(5px);
+  }
+  .g-card-3d:hover .play-icon { 
+    opacity:1; 
+    transform: translateZ(15px) scale(1.1);
+    background:rgba(58,18,32,.15);
+  }
+  
+  /* الكابتشن 3D */
+  .g-card-3d .caption {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 14px;
+    color: var(--ink);
+    text-align: center;
+    margin-top: 12px;
+    padding: 8px 12px;
+    line-height: 1.7;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    border: 1px solid rgba(211,167,92,.15);
+    transition: all .4s ease;
+    transform: translateZ(5px);
+  }
+  .g-card-3d:hover .caption {
+    background: rgba(200,90,124,0.1);
+    border-color: var(--gold);
+    transform: translateZ(15px);
+  }
+  
+  /* القلب الطائر */
+  .g-card-3d .heart-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 20px;
+    color: var(--rose);
+    text-shadow: 0 0 20px rgba(200,90,124,.6);
+    opacity: 0;
+    transition: all .4s ease;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateZ(15px) scale(0.5);
+  }
+  .g-card-3d:hover .heart-tag {
+    opacity: 1;
+    transform: translateZ(20px) scale(1);
+    animation: heartPulse 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes heartPulse {
+    0%, 100% { transform: translateZ(20px) scale(1); }
+    50% { transform: translateZ(30px) scale(1.2); }
+  }
+  
+  /* خطوط ضوئية حول البطاقة */
+  .g-card-3d::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 18px;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--gold), var(--rose), var(--gold));
+    background-size: 300% 300%;
+    opacity: 0;
+    transition: opacity .6s ease;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderGlow 4s ease-in-out infinite;
+  }
+  
+  .g-card-3d:hover::before {
+    opacity: 1;
+  }
+  
+  @keyframes borderGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  .g-empty{display:none; opacity:.55; font-size:13px; padding:20px;}
+
+  /* ====== Love Letter ====== */
+  .love-letter {
+    max-width: 700px;
+    margin: 80px auto 60px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .love-letter .letter-box {
+    background: linear-gradient(160deg, var(--paper), #f3e4cd);
+    padding: 45px 35px;
+    border-radius: 20px 6px 20px 6px;
+    border: 2px solid var(--gold);
+    box-shadow: var(--shadow);
+    position: relative;
+    transform: translateY(40px) rotateY(10deg);
+    opacity: 0;
+    transition: all 1.2s ease;
+    transform-style: preserve-3d;
+  }
+  
+  .love-letter .letter-box.visible {
+    transform: translateY(0) rotateY(0deg);
+    opacity: 1;
+  }
+  
+  .love-letter .letter-box::before {
+    content: '✉';
+    position: absolute;
+    top: -30px;
+    right: -20px;
+    font-size: 50px;
+    color: var(--gold);
+    transform: rotate(15deg) translateZ(20px);
+    filter: drop-shadow(0 4px 15px rgba(0,0,0,.3));
+  }
+  
+  .love-letter .letter-box::after {
+    content: '♥';
+    position: absolute;
+    bottom: -22px;
+    left: -16px;
+    font-size: 42px;
+    color: var(--rose);
+    filter: drop-shadow(0 4px 15px rgba(200,90,124,.4));
+    animation: floatHeart 3s ease-in-out infinite;
+  }
+  
+  @keyframes floatHeart {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.1); }
+  }
+  
+  .love-letter .letter-title {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 30px;
+    color: var(--rose-deep);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .love-letter .letter-content {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 20px;
+    line-height: 2.3;
+    color: var(--ink);
+    text-align: center;
+    white-space: pre-line;
+  }
+  
+  .love-letter .letter-content .highlight {
+    color: var(--rose);
+    font-weight: 700;
+    font-size: 22px;
+  }
+  
+  .love-letter .floating-hearts {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 30px;
+    animation: floatHearts 2.5s ease-in-out infinite;
+    letter-spacing: 10px;
+  }
+  
+  @keyframes floatHearts {
+    0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+    50% { transform: translateY(-12px) scale(1.1) rotate(3deg); }
+  }
+  
+  .love-letter .signature-line {
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 24px;
+    color: var(--gold-deep);
+    opacity: 0.8;
+  }
+
+  /* lightbox */
+  #lightbox{position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; background:rgba(10,3,7,.94); backdrop-filter: blur(8px); padding:20px;}
+  #lightbox.open{display:flex;}
+  #lightbox .lb-content{max-width:90vw; max-height:82vh; position:relative; display:flex; align-items:center; justify-content:center; transition:opacity .25s ease, transform .25s ease;}
+  #lightbox .lb-content.switching{ opacity:0; transform:scale(.97); }
+  #lightbox img, #lightbox video{max-width:90vw; max-height:82vh; border-radius:6px; border:6px solid var(--paper); box-shadow:0 24px 70px rgba(0,0,0,.75);}
+  .lb-close{position:absolute; top:18px; left:18px; color:var(--gold-light); font-size:26px; background:none; border:none; cursor:pointer; z-index:5;}
+  .lb-nav{position:absolute; top:50%; transform:translateY(-50%); background:rgba(211,167,92,.15); border:1px solid var(--gold); color:var(--gold-light); font-size:22px; width:46px; height:46px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(4px); transition:background .3s ease;}
+  .lb-nav:hover{background:rgba(211,167,92,.35);}
+  .lb-prev{right:10px;} .lb-next{left:10px;}
+  .lb-counter{position:absolute; bottom:14px; left:50%; transform:translateX(-50%); color:var(--gold-light); font-size:12px; letter-spacing:1px; opacity:.75;}
+  
+  .lb-caption {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(58,18,32,0.85);
+    backdrop-filter: blur(8px);
+    padding: 12px 28px;
+    border-radius: 30px;
+    color: var(--gold-light);
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 17px;
+    text-align: center;
+    max-width: 80%;
+    border: 1px solid var(--gold);
+    opacity: 0;
+    transition: opacity .5s ease;
+    white-space: nowrap;
+    box-shadow: 0 8px 30px rgba(0,0,0,.5);
+  }
+  #lightbox.open .lb-caption {
+    opacity: 1;
+  }
+
+  /* closing */
+  .closing{max-width:560px; margin:0 auto; padding:60px 20px 90px; text-align:center; position:relative; z-index:2;}
+  .closing p.line{font-family:'Aref Ruqaa', serif; font-size:clamp(20px,4vw,26px); color:var(--gold-light); line-height:2; margin-bottom:36px;}
+  .heart-btn{background:linear-gradient(160deg, var(--rose), var(--rose-deep)); color:var(--gold-light); border:none; padding:16px 40px; border-radius:40px; font-family:'Tajawal', sans-serif; font-size:16px; cursor:pointer; letter-spacing:1px; box-shadow:0 10px 30px rgba(126,36,64,.5); transition: transform .25s ease;}
+  .heart-btn:hover{transform:translateY(-3px) scale(1.03);}
+  .signature{margin-top:50px; color:var(--cream); opacity:.7; font-size:13px;}
+  .signature .names{margin-top:8px; font-family:'Aref Ruqaa', serif; font-size:20px; color:var(--gold-light);}
+
+  #burst{position:fixed; inset:0; pointer-events:none; z-index:60;}
+
+  @media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important;}}
+  
+  @media (max-width: 480px) {
+    .g-grid-3d {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+    }
+    .g-card-3d .caption {
+      font-size: 12px;
+      min-height: 40px;
+      padding: 6px 8px;
+    }
+    .love-letter .letter-box {
+      padding: 25px 15px;
+    }
+    .love-letter .letter-content {
+      font-size: 16px;
+      line-height: 2;
+    }
+    .lb-caption {
+      font-size: 13px;
+      padding: 6px 16px;
+      bottom: 60px;
+      white-space: normal;
+      max-width: 92%;
+    }
+    .g-card-3d .num {
+      width: 26px;
+      height: 26px;
+      font-size: 10px;
+      top: 8px;
+      right: 8px;
+    }
+    .g-card-3d .heart-tag {
+      width: 28px;
+      height: 28px;
+      font-size: 16px;
+      top: 8px;
+      left: 8px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div id="petals"></div>
+<canvas id="burst"></canvas>
+
+<div id="envelope-screen">
+  <div class="env-wrap">
+    <div class="env-title">لـ بسبوستي</div>
+    <div class="env-sub">رسالة مقفولة بختم قلب واحد بس</div>
+    <div class="envelope" id="envelope">
+      <div class="env-body"></div>
+      <div class="seal">♥</div>
+      <div class="env-flap"></div>
+    </div>
+    <div class="env-hint">دوسي على الظرف عشان تفتحيه</div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="eyebrow">من قلبي، ليكِ وحدك</div>
+  <h1>بسبوسة يا <span>حياتي</span></h1>
+  <p>مش أي حد فاهم إنتِ عندي إيه... كل بيت جاي هنا كتبته وأنا باتخيل وشك.</p>
+  <div class="divider">
+    <svg viewBox="0 0 160 28" fill="none">
+      <path d="M0 14 H55" stroke="#d3a75c" stroke-width="1"/>
+      <path d="M80 5 C 71 5 71 14 80 14 C 89 14 89 5 80 5 Z M80 14 C80 14 68 22 80 26 C92 22 80 14 80 14 Z" fill="#c85a7c"/>
+      <path d="M105 14 H160" stroke="#d3a75c" stroke-width="1"/>
+    </svg>
+  </div>
+</section>
+
+<section class="poem-wrap" id="poem"></section>
+
+<section class="flirt">
+  <h2>كلام من قلبي لبسبوستي 😍</h2>
+  <div class="sub">كل مرة هتقرأي كلمة حب جديدة... إنتِ تستاهلي كل الحلو ❤️</div>
+  <div class="deck" id="deck"></div>
+  <button class="deck-btn" id="deckBtn">قولي كمان 💕</button>
+  <div class="deck-counter" id="deckCounter"></div>
+</section>
+
+<!-- ====== المعرض 3D ====== -->
+<section class="gallery">
+  <h2>🌸 معرض بسبوسة 3D</h2>
+  <div class="sub">  ..    ✦</div>
+  <div class="hint"></div>
+
+  <div class="subhead"><span>📸 صور بسبوسة</span></div>
+  <div class="g-grid-3d" id="photoGrid"></div>
+  <div class="g-empty" id="photoEmpty">.jpg</div>
+
+  <div class="subhead"><span>🎬 فيديوهات بسبوسة</span></div>
+  <div class="g-grid-3d" id="videoGrid"></div>
+  <div class="g-empty" id="videoEmpty" </div>
+</section>
+
+<!-- ====== رسالة الحب ====== -->
+<section class="love-letter" id="loveLetter">
+  <div class="letter-box">
+    <div class="letter-title">✧ رسالة من قلبي ✧</div>
+    <div class="letter-content">
+      يا <span class="highlight">بسبوسة</span>،
+      
+      إنتِ مش مجرد حب في حياتي... إنتِ القصة اللي كل يوم بكتب فيها فصل جديد.
+      إنتِ الضحكة اللي بتفوقني كل صبح، والدفا اللي بحس بيه في أبرد أيامي.
+      
+      من يوم ما شفتك، بقيت بصلي إن اليوم يطول عشان أقدر أفضي لك أكتر.
+      وبليل، بتمنى إن النوم يهرب مني عشان أضل أفكر فيكي.
+      
+      مش عارف أقول إيه غير إنك <span class="highlight">أجمل حاجة حصلتلي</span> في الدنيا دي.
+      وإن قلبي كل ما يقرع، بيقول اسمك من غير ما يطلب.
+      
+      بحبك قد السما وقد الأرض، وقد كل الكلام اللي مش هيكفيني أوصفك.
+      إنتِ كل حاجة ❤️
+    </div>
+    <div class="floating-hearts">♥ ✿ ♥ ✿ ♥</div>
+    <div class="signature-line">— Love U♥️  </div>
+  </div>
+</section>
+
+<div id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev">›</button>
+  <div class="lb-content" id="lbContent"></div>
+  <div class="lb-caption" id="lbCaption"></div>
+  <button class="lb-nav lb-next" id="lbNext">‹</button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<section class="closing">
+  <p class="line">مهما كتبت هفضل حاسس إن في كلام<br>مقدرش أوصفه غير في عينيا وأنا بابصلك</p>
+  <button class="heart-btn" id="heartBtn">ابعتيلي قلبك ♥</button>
+  <div class="signature">
+    كل الحب ليكِ
+    <div class="names">بسبوسة ♥ حبيبها</div>
+  </div>
+</section>
+
+<script>
+/* envelope */
+const envelope = document.getElementById('envelope');
+const envScreen = document.getElementById('envelope-screen');
+envelope.addEventListener('click', () => {
+  envelope.classList.add('open');
+  setTimeout(() => envScreen.classList.add('hidden'), 750);
+});
+
+/* ====== القصيدة الكاملة ====== */
+const poemStanzas = [
+`إنتِ تشبهي حلاوة غزل بنات
+في إيدين بنوتة تفرّحها
+أو أرض اتزرعت ورداية
+بعد الصبّار وبتطرّحها`,
+
+`تشبهي مدينة برغم الحرب
+سكانها بتفضل مطرحها
+تشبهي أفكار في دماغ عالِم
+هتخلّص أمراض العالم
+فبيدخل أكبر مستشفى
+ويصرّح بيها ويشرحها`,
+
+`تشبهي فاترينة فساتين سهرة
+ثوار وبتهتف في مظاهرة
+تشبهي الطفل اللي بيقلّب
+وقت إما بيضحك وعيونه
+من كُبر خدوده ماهيش ظاهرة`,
+
+`تشبهي بسكوتة في شاي دايبة
+وإيدين بتتبت مش سايبة
+تشبهي الفرحة إما نقابل
+أصحاب عن عيننا كانت غايبة`,
+
+`مهما اكتب ليكِ ماهوش وافي
+باقيتيلي حياة وأمان كافي
+هبقالك سندك في الشدة
+وتسيبي حمولك لكتافي ♥`,
+
+// 3 أبيات جديدة
+`وإنتِ برضه تشبهي نسمة فجر
+بتعدي على قلبي بكل خير
+وتصحيني من غفوة سنين
+على صوت ضحكة منك بتغير`,
+
+`تشبهي نجمه في سماء صافية
+بتلمع في عيني وتكون كافية
+تخليني أنسى كل اللي فات
+وتفتحلي دنيا جديدة واعية`,
+
+`وإنتِ أكتر من كل الكلام
+إنتِ الحلم اللي بقى إيام
+إنتِ الروح اللي بتعيش فيا
+وحبي ليكي هفضل دايمًا ♥`
+];
+
+const poemEl = document.getElementById('poem');
+function addStanza(text, index){
+  const div = document.createElement('div');
+  div.className = 'stanza';
+  const mark = document.createElement('span');
+  mark.className = 'mark';
+  mark.textContent = '♥ ' + (index+1).toString().padStart(2,'0');
+  const p = document.createElement('p');
+  p.textContent = text;
+  div.appendChild(mark);
+  div.appendChild(p);
+  poemEl.appendChild(div);
+}
+poemStanzas.forEach((t,i) => addStanza(t,i));
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold:.2 });
+document.querySelectorAll('.stanza').forEach(s => io.observe(s));
+
+/* ====== كلام غزل ====== */
+const flirtLines = [
+"بسبوسة... إنتِ السبب الوحيد اللي يخليني أنسى إن فيه ناس تانية في الدنيا 😌❤️",
+"لو كان في قانون بيحبس اللي بيحب بزيادة، كنت أنا أول المساجين في قضيتك 😏",
+"إنتِ زي القهوة الصباحية... بداية يومي ومافيش حياة من غيرك ☕❤️",
+"بصراحة يا بسبوسة، انتِ حلم مش عايز أصحى منه خالص",
+"كل ما بشوفك، بحس إن الدنيا أجمل... إنتِ السحر اللي في عيني",
+"بتسألي ليه بكتب كل ده؟ عشان إنتِ تستاهلي أكتر من كل الكلام ده بكتير",
+"لو كان في منافسة على أجمل بنت في الكون، كنتي هتكسبي من غير منافسين 😅❤️",
+"إنتِ حاجة غريبة... بتحسي بيا من غير ما أقول، وبتفهميني من غير ما أشرح",
+"قلبي مش بيحب غيرك... ده قرار نهائي ومفيش استئناف 😂❤️",
+"كل ما بقول إن ده آخر كلام حب، بلاقي نفسي بكتب كلام أكتر... إنتِ إدماني الجميل"
+];
+
+const deck = document.getElementById('deck');
+const deckCounter = document.getElementById('deckCounter');
+let flirtIndex = 0;
+function renderFlirt(direction){
+  const card = document.createElement('div');
+  card.className = 'flirt-card';
+  card.textContent = flirtLines[flirtIndex];
+  deck.appendChild(card);
+  const existing = deck.querySelectorAll('.flirt-card');
+  if(existing.length > 1){
+    const old = existing[0];
+    old.style.transform = direction === 'left' ? 'translateX(120%) rotate(12deg)' : 'translateX(-120%) rotate(-12deg)';
+    old.style.opacity = '0';
+    setTimeout(() => old.remove(), 520);
+  }
+  deckCounter.textContent = (flirtIndex+1) + ' / ' + flirtLines.length;
+}
+renderFlirt();
+document.getElementById('deckBtn').addEventListener('click', () => {
+  flirtIndex = (flirtIndex + 1) % flirtLines.length;
+  renderFlirt('left');
+});
+
+/* ====== جمل الصور والفيديوهات ====== */
+const photoCaptions = {
+  1: "💕 أول صورة ليكي... ومن أول نظرة بقيتي كل حاجة",
+  2: "✨ ضحكتك دي مفيش أجمل منها في الدنيا كلها",
+  3: "🌹 إنتِ زي الوردة اللي بترسم البسمة في قلبي",
+  4: "💫 عينيكِ دي حكاية لو كتبتها مش هتكفيني",
+  5: "🌟 إنتِ النجم اللي منور حياتي كلها",
+  6: "💖 بسبوسة... مجرد اسمك بيخليني ابتسم",
+  7: "🌸 زي الربيع اللي بييجي بعد الشتا، إنتِ فرحة قلبي",
+  8: "✨ كل صورة ليكِ بتحكي قصة حب جديدة",
+  9: "💕 أنتِ أجمل هدية جتلي في الدنيا دي",
+  10: "🌙 إنتِ القمر اللي بيسهرني كل ليلة بجمالك",
+  11: "❤️ آخر صورة مش آخر حب... حبي ليكي مالوش آخر"
+};
+
+const videoCaptions = {
+  1: "🎬  هو فجمال كده ...   ",
+  2: "💫 في الفيديو ده بتخليني أعيش",
+  3: "🌹 إنتِ جميلة حتى في الحركة والصورة",
+  4: "💕 بصِ كده... عينيكِ بتكلمني من غير كلام",
+  5: "✨ الفيديو ده هفضل أتفرج عليه كل يوم",
+  6: "🌟 أنتِ أجمل من أي فيلم رومانسي",
+  7: "💖 حركاتك البريئة دي اللي خلتني أحبك",
+  8: "🌸 حتى في الفيديو، إنتِ عاملة جو مختلف",
+  9: "💕 كل فيديو ليكِ بيزود حبي فيكي",
+  10: "🌙 إنتِ القمر اللي بيتحرك في حياتي",
+  11: "❤️ آخر فيديو مش آخر حب... أنتِ حبي الأبدي"
+};
+
+/* ====== المعرض 3D ====== */
+const MAX_FILES = 11;
+const IMG_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'svg'];
+const VID_EXTENSIONS = ['mp4', 'webm', 'mov', 'avi', 'mkv', 'm4v'];
+
+const photoGrid = document.getElementById('photoGrid');
+const videoGrid = document.getElementById('videoGrid');
+const photoEmpty = document.getElementById('photoEmpty');
+const videoEmpty = document.getElementById('videoEmpty');
+
+const loadedPhotos = {};
+const loadedVideos = {};
+
+function tryLoadImage(index) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    let resolved = false;
+    let formatIndex = 0;
+    
+    function tryNextFormat() {
+      if (formatIndex >= IMG_EXTENSIONS.length) {
+        resolve(null);
+        return;
+      }
+      const ext = IMG_EXTENSIONS[formatIndex];
+      const src = `${index}.${ext}`;
+      img.src = src;
+      
+      img.onload = function() {
+        if (!resolved) {
+          resolved = true;
+          resolve(src);
+        }
+      };
+      img.onerror = function() {
+        if (!resolved) {
+          formatIndex++;
+          tryNextFormat();
+        }
+      };
+    }
+    tryNextFormat();
+    setTimeout(() => { if (!resolved) resolve(null); }, 3000);
+  });
+}
+
+function tryLoadVideo(index) {
+  return new Promise((resolve) => {
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    let resolved = false;
+    let formatIndex = 0;
+    
+    function tryNextFormat() {
+      if (formatIndex >= VID_EXTENSIONS.length) {
+        resolve(null);
+        return;
+      }
+      const ext = VID_EXTENSIONS[formatIndex];
+      const src = `${index}.${ext}`;
+      video.src = src;
+      video.load();
+      
+      video.onloadedmetadata = function() {
+        if (!resolved) {
+          resolved = true;
+          resolve(src);
+        }
+      };
+      video.onerror = function() {
+        if (!resolved) {
+          formatIndex++;
+          tryNextFormat();
+        }
+      };
+    }
+    tryNextFormat();
+    setTimeout(() => { if (!resolved) resolve(null); }, 3000);
+  });
+}
+
+function createMediaCard3D(type, index, src) {
+  const card = document.createElement('div');
+  card.className = 'g-card-3d';
+  card.style.display = 'block';
+  card.dataset.index = index;
+  card.dataset.type = type;
+  
+  const num = document.createElement('div');
+  num.className = 'num';
+  num.textContent = index;
+  
+  const frame = document.createElement('div');
+  frame.className = 'frame';
+  
+  if (type === 'photo') {
+    const img = document.createElement('img');
+    img.src = src;
+    img.loading = 'lazy';
+    img.alt = `صورة بسبوسة ${index}`;
+    img.draggable = false;
+    frame.appendChild(img);
+  } else {
+    const video = document.createElement('video');
+    video.src = src;
+    video.preload = 'metadata';
+    video.muted = true;
+    video.playsInline = true;
+    
+    const playIcon = document.createElement('div');
+    playIcon.className = 'play-icon';
+    playIcon.textContent = '▶';
+    frame.appendChild(video);
+    frame.appendChild(playIcon);
+  }
+  
+  const heartTag = document.createElement('div');
+  heartTag.className = 'heart-tag';
+  heartTag.textContent = '♥';
+  
+  const caption = document.createElement('div');
+  caption.className = 'caption';
+  if (type === 'photo') {
+    caption.textContent = photoCaptions[index] || `💕 صورة رقم ${index}`;
+  } else {
+    caption.textContent = videoCaptions[index] || `💕 فيديو رقم ${index}`;
+  }
+  
+  card.appendChild(num);
+  card.appendChild(frame);
+  card.appendChild(heartTag);
+  card.appendChild(caption);
+  
+  card.addEventListener('click', () => openLightbox(type, index));
+  
+  // إضافة تأثير دوران عشوائي عند التحميل
+  const randomRotate = (Math.random() - 0.5) * 4;
+  card.style.setProperty('--rot', randomRotate + 'deg');
+  
+  return card;
+}
+
+async function buildGallery() {
+  let photoCount = 0;
+  let videoCount = 0;
+  
+  for (let i = 1; i <= MAX_FILES; i++) {
+    const src = await tryLoadImage(i);
+    if (src) {
+      photoCount++;
+      loadedPhotos[i] = src;
+      const card = createMediaCard3D('photo', i, src);
+      photoGrid.appendChild(card);
+    }
+  }
+  
+  for (let i = 1; i <= MAX_FILES; i++) {
+    const src = await tryLoadVideo(i);
+    if (src) {
+      videoCount++;
+      loadedVideos[i] = src;
+      const card = createMediaCard3D('video', i, src);
+      videoGrid.appendChild(card);
+    }
+  }
+  
+  if (photoCount === 0) photoEmpty.style.display = 'block';
+  if (videoCount === 0) videoEmpty.style.display = 'block';
+}
+
+/* ====== Lightbox ====== */
+const lightbox = document.getElementById('lightbox');
+const lbContent = document.getElementById('lbContent');
+const lbCounter = document.getElementById('lbCounter');
+const lbCaption = document.getElementById('lbCaption');
+let currentType = 'photo';
+let currentIndex = 1;
+
+function getOrderedKeys(obj) {
+  return Object.keys(obj).map(Number).sort((a, b) => a - b);
+}
+
+function openLightbox(type, index) {
+  currentType = type;
+  currentIndex = index;
+  renderLightbox();
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderLightbox() {
+  const store = currentType === 'photo' ? loadedPhotos : loadedVideos;
+  const keys = getOrderedKeys(store);
+  if (keys.length === 0) return;
+  if (!store[currentIndex]) currentIndex = keys[0];
+  
+  const src = store[currentIndex];
+  const isVideo = currentType === 'video';
+  
+  let captionText = '';
+  if (currentType === 'photo') {
+    captionText = photoCaptions[currentIndex] || `💕 صورة رقم ${currentIndex}`;
+  } else {
+    captionText = videoCaptions[currentIndex] || `💕 فيديو رقم ${currentIndex}`;
+  }
+  lbCaption.textContent = captionText;
+  
+  lbContent.classList.add('switching');
+  
+  setTimeout(() => {
+    lbContent.innerHTML = '';
+    
+    if (isVideo) {
+      const video = document.createElement('video');
+      video.src = src;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.style.maxWidth = '90vw';
+      video.style.maxHeight = '82vh';
+      video.style.borderRadius = '6px';
+      video.style.border = '6px solid var(--paper)';
+      video.style.boxShadow = '0 24px 70px rgba(0,0,0,.75)';
+      lbContent.appendChild(video);
+    } else {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `صورة بسبوسة ${currentIndex}`;
+      img.style.maxWidth = '90vw';
+      img.style.maxHeight = '82vh';
+      img.style.borderRadius = '6px';
+      img.style.border = '6px solid var(--paper)';
+      img.style.boxShadow = '0 24px 70px rgba(0,0,0,.75)';
+      lbContent.appendChild(img);
+    }
+    
+    const pos = keys.indexOf(currentIndex) + 1;
+    lbCounter.textContent = `${pos} / ${keys.length}`;
+    lbContent.classList.remove('switching');
+  }, 180);
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lbContent.innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+function navLightbox(direction) {
+  const store = currentType === 'photo' ? loadedPhotos : loadedVideos;
+  const keys = getOrderedKeys(store);
+  if (keys.length === 0) return;
+  let pos = keys.indexOf(currentIndex);
+  pos = (pos + direction + keys.length) % keys.length;
+  currentIndex = keys[pos];
+  renderLightbox();
+}
+
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbPrev').addEventListener('click', () => navLightbox(1));
+document.getElementById('lbNext').addEventListener('click', () => navLightbox(-1));
+
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+  if (e.key === 'ArrowRight') navLightbox(1);
+});
+
+buildGallery();
+
+/* ====== Love Letter Observer ====== */
+const loveLetter = document.getElementById('loveLetter');
+const letterBox = loveLetter.querySelector('.letter-box');
+
+const loveObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      letterBox.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+
+loveObserver.observe(loveLetter);
+
+/* petals */
+const petalsWrap = document.getElementById('petals');
+const petalChars = ['♥','❀','✿'];
+function spawnPetal(){
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalChars[Math.floor(Math.random()*petalChars.length)];
+  const left = Math.random()*100;
+  const duration = 9 + Math.random()*8;
+  const drift = (Math.random()*80 - 40) + 'px';
+  p.style.left = left + 'vw';
+  p.style.setProperty('--drift', drift);
+  p.style.fontSize = (12 + Math.random()*14) + 'px';
+  p.style.animationDuration = duration + 's';
+  petalsWrap.appendChild(p);
+  setTimeout(() => p.remove(), duration*1000 + 500);
+}
+setInterval(spawnPetal, 900);
+for(let i=0;i<5;i++) setTimeout(spawnPetal, i*300);
+
+/* orbs */
+const orbColors = ['rgba(211,167,92,.5)','rgba(200,90,124,.5)'];
+for(let i=0;i<4;i++){
+  const o = document.createElement('div');
+  o.className='glow-orb';
+  const size = 200 + Math.random()*220;
+  o.style.width=size+'px'; o.style.height=size+'px';
+  o.style.left=(Math.random()*90)+'vw'; o.style.top=(Math.random()*100)+'vh';
+  o.style.background = orbColors[i % orbColors.length];
+  document.body.appendChild(o);
+}
+
+/* stars */
+const starsCanvas = document.getElementById('stars');
+const sctx = starsCanvas.getContext('2d');
+function resizeStars(){ starsCanvas.width = innerWidth; starsCanvas.height = document.body.scrollHeight; }
+resizeStars();
+window.addEventListener('resize', resizeStars);
+const stars = Array.from({length:120}, () => ({ x:Math.random(), y:Math.random(), r:Math.random()*1.5+.3, tw:Math.random()*Math.PI*2, speed:0.008+Math.random()*0.018 }));
+function drawStars(){
+  sctx.clearRect(0,0,starsCanvas.width, starsCanvas.height);
+  stars.forEach(s => {
+    s.tw += s.speed;
+    const alpha = 0.25 + Math.sin(s.tw)*0.25;
+    sctx.beginPath();
+    sctx.fillStyle = `rgba(244,221,171,${Math.max(alpha,0)})`;
+    sctx.arc(s.x*starsCanvas.width, s.y*starsCanvas.height, s.r, 0, Math.PI*2);
+    sctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* heart burst */
+const canvas = document.getElementById('burst');
+const ctx = canvas.getContext('2d');
+function resizeCanvas(){ canvas.width=innerWidth; canvas.height=innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+let particles = [];
+function burstHearts(x,y){
+  for(let i=0;i<28;i++){
+    const angle = Math.random()*Math.PI*2;
+    const speed = 2+Math.random()*4;
+    particles.push({x,y,vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed-2, life:1, size:12+Math.random()*14, rot:Math.random()*360});
+  }
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p => {
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.06; p.life-=0.012;
+    ctx.save(); ctx.globalAlpha=Math.max(p.life,0); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+    ctx.font=p.size+'px serif'; ctx.fillStyle='#c85a7c'; ctx.textAlign='center'; ctx.fillText('♥',0,0); ctx.restore();
+  });
+  particles = particles.filter(p => p.life>0);
+  requestAnimationFrame(animate);
+}
+animate();
+document.getElementById('heartBtn').addEventListener('click', (e) => {
+  const rect = e.target.getBoundingClientRect();
+  burstHearts(rect.left+rect.width/2, rect.top);
+});
+</script>
+</body>
+</html>
